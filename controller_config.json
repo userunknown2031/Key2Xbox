@@ -1,0 +1,99 @@
+{
+    "version": 1,
+    "notifications": true,
+    "hotkeys": {
+        "toggle_capture": "KEY_F8",
+        "quit": "KEY_F9"
+    },
+    "mouse": {
+        "sensitivity": 0.01,
+        "decay": 10.0,
+        "deadzone": 0.12,
+        "invert_y": false,
+        "wheel_pulse_ms": 70
+    },
+    "browser": {
+        "kick_on_capture": true,
+        "kick_on_start": true,
+        "kick_strength": 0.6,
+        "kick_ms": 60,
+        "kick_start_delay_ms": 400,
+        "kick_interval_ms": 2000
+    },
+    "bindings": {
+        "a": [
+            "KEY_SPACE"
+        ],
+        "b": [
+            "KEY_F"
+        ],
+        "x": [
+            "KEY_E"
+        ],
+        "y": [
+            "BTN_LEFT"
+        ],
+        "lb": [
+            "KEY_CAPSLOCK"
+        ],
+        "rb": [
+            "KEY_LEFTSHIFT"
+        ],
+        "back": [
+            "KEY_TAB"
+        ],
+        "start": [
+            "KEY_ESC",
+            "KEY_ENTER"
+        ],
+        "guide": [
+            "KEY_G"
+        ],
+        "l3": [
+            "KEY_V"
+        ],
+        "r3": [
+            "BTN_MIDDLE",
+            "KEY_C"
+        ],
+        "dpad_up": [
+            "KEY_UP",
+            "REL_WHEEL_UP",
+            "KEY_1"
+        ],
+        "dpad_down": [
+            "KEY_DOWN",
+            "REL_WHEEL_DOWN",
+            "KEY_3"
+        ],
+        "dpad_left": [
+            "KEY_LEFT"
+        ],
+        "dpad_right": [
+            "KEY_RIGHT",
+            "KEY_2"
+        ],
+        "lt": [
+            "KEY_Q"
+        ],
+        "rt": [
+            "KEY_R"
+        ],
+        "ls_up": [
+            "KEY_W"
+        ],
+        "ls_down": [
+            "KEY_S"
+        ],
+        "ls_left": [
+            "KEY_A"
+        ],
+        "ls_right": [
+            "KEY_D"
+        ],
+        "rs_up": [],
+        "rs_down": [],
+        "rs_left": [],
+        "rs_right": []
+    }
+}

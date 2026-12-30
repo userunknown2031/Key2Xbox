@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime-generated device discovery data
+metadata.json
+
+# Original prototype, not part of the project
+main.py
+
+# Logs and temporary files
+*.log
+*.tmp
+.tmp-*
+
+# Editors / OS junk
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
