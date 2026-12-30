@@ -201,3 +201,7 @@ on Windows or macOS as-is. A future Windows port would replace evdev/EVIOCGRAB
 with Windows low-level input hooks and use the `vgamepad` ViGEmBus backend,
 which should make the virtual Xbox 360 pad visible to games, browsers, and the
 Xbox app on Windows.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
