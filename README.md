@@ -1,5 +1,7 @@
 # Virtual Controller
 
+**Status: Beta 🚧 — Linux only (Windows not supported yet)**
+
 Keyboard + mouse → virtual **Xbox 360 controller** for **Linux**, built for
 Xbox Cloud Gaming in Firefox/Chromium and for games that expect a gamepad.
 
@@ -10,12 +12,21 @@ remappable from the command line or by editing `controller_config.json`.
 
 The main program is `virtual_controller.py`.
 
+> **Beta notice:** this is an early beta release. It has been tested on
+> Linux (Fedora 45, KDE Wayland, Python 3.15.3, Firefox 162 and Chromium 159)
+> but not across every distro, desktop, kernel, or browser. Expect rough edges,
+> back up your `controller_config.json`, and please report issues with your
+> distro, Python version, browser, and controller log output.
+>
+> **Platform:** Linux only right now. Windows support (including the Xbox app
+> on Windows) is planned but not implemented yet.
+
 ## Requirements
 
 - Linux with `/dev/uinput` and `/dev/input` (X11, Wayland, or headless)
 - Your user must be able to read/write `/dev/uinput` and read `/dev/input/event*`
   (usually membership in the `input` group, plus a udev rule/ACL for uinput)
-- Python 3.10+ with the packages in `requirements.txt` (`evdev`, `libevdev`, `vgamepad`)
+- Python **3.15+** (required for the `lazy import` syntax used in `virtual_controller.py`) with the packages in `requirements.txt` (`evdev`, `libevdev`, `vgamepad`)
 - Optional: `notify-send` for capture on/off desktop notifications
 
 Install dependencies with:
@@ -201,6 +212,81 @@ on Windows or macOS as-is. A future Windows port would replace evdev/EVIOCGRAB
 with Windows low-level input hooks and use the `vgamepad` ViGEmBus backend,
 which should make the virtual Xbox 360 pad visible to games, browsers, and the
 Xbox app on Windows.
+
+## Known limitations (beta)
+
+- **Linux only** — no Windows or macOS support yet.
+- Requires **Python 3.15+** because `virtual_controller.py` uses `lazy import`.
+- Needs permission to read `/dev/input/event*` and open `/dev/uinput`; otherwise
+  the program cannot see your keyboard/mouse or create the virtual pad.
+- While capture is **ON**, all detected keyboards and mice are grabbed
+  exclusively — you cannot type or move the desktop mouse until you press the
+  capture hotkey again (or quit with the quit hotkey).
+- Touchpads (absolute-coordinate devices) are intentionally ignored; the
+  touchpad's emulated mouse node may still be treated as a mouse.
+- Mouse buttons act as full-press triggers (LT/RT); there is no analog trigger
+  travel. The right stick uses decay-based mouse movement with a deadzone.
+- Config changes require restarting `virtual_controller.py`.
+- Only Fedora 45 / KDE Wayland with Firefox 162 and Chromium 159 has been
+  tested so far; other distros and desktop environments are untested.
+- While capture is OFF, the controller sends a tiny right-stick discovery
+  pulse every 2 seconds so browsers list the pad. Set
+  `browser.kick_interval_ms` to `0` to disable if needed.
+
+## Troubleshooting
+
+**`could not create the virtual Xbox 360 pad` / permission denied on
+`/dev/uinput`**
+- Load the module if needed: `sudo modprobe uinput`
+- Make sure your user can access `/dev/uinput` and `/dev/input/event*`
+  (usually membership in the `input` group, then log out/in). On many distros
+  a udev rule/ACL for `/dev/uinput` is required, for example:
+
+  ```bash
+  echo 'KERNEL=="uinput", GROUP="input", MODE="0660"' | \
+    sudo tee /etc/udev/rules.d/99-uinput.rules
+  sudo udevadm control --reload-rules && sudo udevadm trigger
+  sudo usermod -aG input "$USER"
+  ```
+
+**No controller in Firefox/Chromium**
+- Reload the page after starting the controller and wait ~2 seconds for the
+  discovery pulse.
+- Check the virtual pad exists: `ls -l /dev/input/js*`
+- Check the controller log for `Virtual Xbox 360 pad ready`.
+- In Firefox, make sure the site has permission to use gamepads if prompted.
+
+**F8/F9 not working**
+- Hotkeys work even while capture is OFF, but they are read from keyboards
+  detected by the program; test with `--list-devices`.
+- Avoid binding another action to the hotkey keys.
+
+**Game doesn’t respond to keys**
+- Press **F8** to enable capture; the log should show
+  `[capture] ON - keyboard/mouse captured`.
+- On Xbox Cloud Gaming, click inside the game/stream area once so the page has
+  focus.
+
+## Roadmap
+
+- [ ] Windows port (low-level keyboard/mouse hooks + ViGEmBus) for browsers
+      and the Xbox app on Windows
+- [ ] Broader distro/browser testing and packaging
+- [ ] Optional system tray / GUI for capture state and remapping
+- [ ] More granular trigger/stick tuning
+
+## Contributing
+
+This is a beta project — bug reports, distro compatibility notes, and focused
+pull requests are welcome. Please include your distro, kernel, Python version,
+browser, whether you use X11 or Wayland, and relevant log output. Since the
+project is beta, config format or behavior may change between versions.
+
+## Disclaimer
+
+This is an unofficial community project and is **not affiliated with,
+endorsed by, or sponsored by Microsoft or Xbox**. Xbox is a trademark of
+Microsoft. Use at your own risk; no warranty is provided (see `LICENSE`).
 
 ## License
 

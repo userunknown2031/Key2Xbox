@@ -1,4 +1,4 @@
-# Linux dependencies for virtual_controller.py (Python 3.10+)
+# Linux dependencies for virtual_controller.py (Python 3.15+)
 evdev==2.0.0
 libevdev==0.13.1
 vgamepad==0.2.0
