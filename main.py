@@ -264,15 +264,39 @@ else:
         json.dump({'os': OS}, file, indent=4)
 
 
+def write_config(data: dict):
+    """Write to a temp file first, so a crash can't leave config.json half written."""
+    path = os.path.realpath(config_path)
+    tmp = f"{path}.tmp"
+    with open(tmp, "w") as file:
+        json.dump(data, file, indent=4)
+        file.flush()
+        os.fsync(file.fileno())
+    if os.path.exists(path):
+        # Keep the old owner and mode (matters when running under sudo).
+        info = os.stat(path)
+        os.chmod(tmp, info.st_mode)
+        if hasattr(os, "chown"):
+            try:
+                os.chown(tmp, info.st_uid, info.st_gid)
+            except OSError:
+                pass
+    os.replace(tmp, path)
+
+
 def load_store() -> dict:
+    data = {}
     if os.path.exists(config_path):
         try:
             with open(config_path, "r") as file:
                 data = json.load(file)
-        except Exception:
+            if not isinstance(data, dict):
+                raise ValueError("top level is not a JSON object")
+        except ValueError as err:
+            backup = f"{config_path}.broken-{time.strftime('%Y%m%d-%H%M%S')}"
+            os.replace(config_path, backup)
+            print(f"Could not read {config_path} ({err}). Saved it as {backup}; using defaults.")
             data = {}
-    else:
-        data = {}
 
     if "profiles" in data and isinstance(data["profiles"], dict) and data["profiles"]:
         profiles = {name: normalize_profile(p) for name, p in data["profiles"].items()}
@@ -286,8 +310,7 @@ def load_store() -> dict:
             "profiles": {"Default": normalize_profile(data)},
         }
 
-    with open(config_path, "w") as file:
-        json.dump(store, file, indent=4)
+    write_config(store)
     return store
 
 
@@ -300,8 +323,7 @@ def get_active_profile() -> dict:
 
 
 def save_store():
-    with open(config_path, "w") as file:
-        json.dump(store, file, indent=4)
+    write_config(store)
 
 
 def send_alert(title: str, message: str):
