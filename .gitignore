@@ -12,11 +12,10 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Runtime-generated device discovery data
+# Runtime-generated config & device discovery data
 metadata.json
 metadata1.json
-# Original prototype, not part of the project
-main.py
+config.json
 
 # Logs and temporary files
 *.log
@@ -29,3 +28,4 @@ main.py
 *.swp
 *~
 .DS_Store
+Thumbs.db
