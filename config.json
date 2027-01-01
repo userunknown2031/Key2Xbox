@@ -1,0 +1,54 @@
+{
+    "active_profile": "Default",
+    "profiles": {
+        "Default": {
+            "toggle_key": "F8",
+            "quit_key": "F9",
+            "walk_key": "ALT_L",
+            "buttons": {
+                "SPACE": "XUSB_GAMEPAD_A",
+                "E": "XUSB_GAMEPAD_B",
+                "R": "XUSB_GAMEPAD_X",
+                "Q": "XUSB_GAMEPAD_Y",
+                "SHIFT_L": "XUSB_GAMEPAD_LEFT_SHOULDER",
+                "TAB": "XUSB_GAMEPAD_RIGHT_SHOULDER",
+                "ENTER": "XUSB_GAMEPAD_START",
+                "M": "XUSB_GAMEPAD_BACK",
+                "HOME": "XUSB_GAMEPAD_GUIDE",
+                "C": "XUSB_GAMEPAD_LEFT_THUMB",
+                "V": "XUSB_GAMEPAD_RIGHT_THUMB",
+                "UP": "XUSB_GAMEPAD_DPAD_UP",
+                "DOWN": "XUSB_GAMEPAD_DPAD_DOWN",
+                "LEFT": "XUSB_GAMEPAD_DPAD_LEFT",
+                "RIGHT": "XUSB_GAMEPAD_DPAD_RIGHT"
+            },
+            "triggers": {
+                "MOUSE_LEFT": "LT",
+                "MOUSE_RIGHT": "RT"
+            },
+            "left_stick": {
+                "up": "W",
+                "down": "S",
+                "left": "A",
+                "right": "D"
+            },
+            "right_stick": {
+                "sensitivity": 0.05,
+                "sens_x": 1.0,
+                "sens_y": 1.0,
+                "deadzone": 0.12,
+                "curve": 1.15,
+                "smoothing": 0.35,
+                "auto_center_delay": 0.03,
+                "invert_x": false,
+                "invert_y": false
+            },
+            "settings": {
+                "diagonal_norm": true,
+                "walk_speed": 0.45,
+                "lock_devices": true,
+                "alerts": true
+            }
+        }
+    }
+}
