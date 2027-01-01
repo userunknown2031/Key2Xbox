@@ -1,0 +1,6 @@
+evdev==2.0.0
+libevdev==0.13.1
+pynput==1.8.2
+python-xlib==0.33
+six==1.17.0
+vgamepad==0.2.0
