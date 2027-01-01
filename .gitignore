@@ -14,7 +14,7 @@ __pycache__/
 
 # Runtime-generated device discovery data
 metadata.json
-
+metadata1.json
 # Original prototype, not part of the project
 main.py
 
